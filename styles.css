@@ -1,0 +1,2530 @@
+/* 视频学习插件样式 - 完全作用域限定在插件内 */
+
+/* ======================== 基础布局修复 ======================== */
+
+/* 根容器 - 确保使用正确的flex布局 */
+.video-learning-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: transparent !important;
+    z-index: 1000 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    overflow: hidden !important;
+    font-family: var(--font-text) !important;
+    font-size: var(--font-text-size) !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 媒体列样式 */
+.video-learning-container .media-column {
+    background: transparent !important;
+    flex-shrink: 0 !important;
+    height: 100% !important;
+    position: relative !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 媒体容器 */
+.video-learning-container .media-container {
+    width: 100% !important;
+    flex: 1 1 auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    position: relative !important;
+    overflow: visible !important;
+    padding: 10px !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    min-height: 0 !important;
+}
+
+/* ======================== 视频相关样式 ======================== */
+
+/* 视频包装器 */
+.video-learning-container .video-wrapper {
+    position: relative !important;
+    width: -webkit-fit-content !important;
+    width: -moz-fit-content !important;
+    width: fit-content !important;
+    max-width: 90% !important;
+    display: -webkit-inline-box !important;
+    display: -ms-inline-flexbox !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    background: #000 !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    margin: 0 auto !important;
+}
+
+/* 视频播放器 */
+.video-learning-container .video-player {
+    max-width: 100% !important;
+    max-height: min(80vh, calc(100vh - 210px)) !important;
+    width: auto !important;
+    height: auto !important;
+    background: #000 !important;
+    outline: none !important;
+    display: block !important;
+    object-fit: contain !important;
+}
+
+/* 在线视频播放器 */
+.video-learning-container .online-video-player {
+    max-width: 100% !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 400px !important;
+    border: none !important;
+    outline: none !important;
+    background: transparent !important;
+    object-fit: contain !important;
+    aspect-ratio: 16/9 !important;
+}
+
+/* 在线视频包装器 */
+.video-learning-container .online-video-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    min-height: 400px !important;
+    aspect-ratio: 16/9 !important;
+}
+
+/* ======================== 图片相关样式 ======================== */
+
+/* 图片容器 */
+.video-learning-container .image-container {
+    width: -webkit-fit-content !important;
+    width: -moz-fit-content !important;
+    width: fit-content !important;
+    max-width: 90% !important;
+    display: -webkit-inline-box !important;
+    display: -ms-inline-flexbox !important;
+    display: inline-flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 14px !important;
+    box-sizing: border-box !important;
+    margin: 0 auto !important;
+    overflow: hidden !important;
+}
+
+.video-learning-container .media-image {
+    max-width: 100% !important;
+    max-height: min(80vh, calc(100vh - 170px)) !important;
+    width: auto !important;
+    height: auto !important;
+    object-fit: contain !important;
+    border-radius: 8px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15) !important;
+    display: block !important;
+}
+
+/* ======================== 控制条和媒体控制 ======================== */
+
+/* 自定义视频控制条 */
+.video-learning-container .custom-video-controls {
+    width: 100% !important;
+    background: transparent !important;
+    border-top: 1px solid var(--background-modifier-border) !important;
+    padding: 12px 20px !important;
+    box-sizing: border-box !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 10px !important;
+    z-index: 20 !important;
+    flex-shrink: 0 !important;
+}
+
+/* 进度条区域 */
+.video-learning-container .custom-video-controls .controls-top {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+    width: 100% !important;
+}
+
+.video-learning-container .custom-video-controls .current-time,
+.video-learning-container .custom-video-controls .duration-time {
+    color: var(--text-muted) !important;
+    font-size: 13px !important;
+    min-width: 55px !important;
+    text-align: center !important;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace !important;
+}
+
+/* 进度条 */
+.video-learning-container .custom-video-controls .video-progress {
+    flex: 1 !important;
+    height: 6px !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background: var(--background-modifier-border) !important;
+    border-radius: 3px !important;
+    outline: none !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+.video-learning-container .custom-video-controls .video-progress::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: var(--interactive-accent) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.video-learning-container .custom-video-controls .video-progress::-moz-range-thumb {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: var(--interactive-accent) !important;
+    cursor: pointer !important;
+    border: none !important;
+    position: relative !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.video-learning-container .custom-video-controls .video-progress::-webkit-slider-runnable-track {
+    width: 100% !important;
+    height: 6px !important;
+    background: var(--background-modifier-border) !important;
+    border-radius: 3px !important;
+}
+
+.video-learning-container .custom-video-controls .video-progress::-moz-range-track {
+    width: 100% !important;
+    height: 6px !important;
+    background: var(--background-modifier-border) !important;
+    border-radius: 3px !important;
+}
+
+/* 控制按钮区域 */
+.video-learning-container .custom-video-controls .controls-bottom {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    width: 100% !important;
+}
+
+.video-learning-container .custom-video-controls .controls-left,
+.video-learning-container .custom-video-controls .controls-center,
+.video-learning-container .custom-video-controls .controls-right {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.video-learning-container .custom-video-controls .controls-center {
+    gap: 12px !important;
+}
+
+/* 控制按钮 */
+.video-learning-container .custom-video-controls .control-btn {
+    background: var(--interactive-normal) !important;
+    color: var(--text-normal) !important;
+    border: 0px solid var(--background-modifier-border) !important;
+    border-radius: 15px !important;
+    padding: 6px 12px !important;
+    font-size: 13px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 25px !important;
+    min-width: 45px !important;
+    white-space: nowrap !important;
+    box-shadow: none !important;
+}
+
+.video-learning-container .custom-video-controls .control-btn:hover {
+    background: var(--interactive-hover) !important;
+    box-shadow: none !important;
+}
+
+/* 音量控制容器 - 确保音量按钮和滑块在同一行 */
+.video-learning-container .custom-video-controls .volume-container {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+/* 音量滑块 */
+.video-learning-container .custom-video-controls .volume-slider {
+    width: 60px !important;
+    height: 6px !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    appearance: none !important;
+    background: var(--background-modifier-border) !important;
+    border-radius: 3px !important;
+    outline: none !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+}
+
+.video-learning-container .custom-video-controls .volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none !important;
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: var(--interactive-accent) !important;
+    cursor: pointer !important;
+    position: relative !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.video-learning-container .custom-video-controls .volume-slider::-moz-range-thumb {
+    width: 14px !important;
+    height: 14px !important;
+    border-radius: 50% !important;
+    background: var(--interactive-accent) !important;
+    cursor: pointer !important;
+    border: none !important;
+    position: relative !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+/* 视频统计信息 */
+.video-learning-container .video-stats {
+    position: absolute !important;
+    top: 10px !important;
+    right: 10px !important;
+    background: var(--background-primary) !important;
+    color: var(--text-normal) !important;
+    padding: 6px 10px !important;
+    border-radius: 4px !important;
+    font-size: 12px !important;
+    font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace !important;
+    z-index: 10 !important;
+    border: 1px solid var(--background-modifier-border) !important;
+    line-height: 1.4 !important;
+    opacity: 0.8 !important;
+}
+
+/* ======================== 文档列样式 - 关键修复 ======================== */
+
+/* 文档列容器 - 使用正确的flex布局 */
+.video-learning-container .document-column {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    cursor: default !important;
+    user-select: text !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+}
+
+/* 文档内容区域 */
+.video-learning-container .document-column .document-content {
+    flex: 1 1 0% !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding: 25px !important;
+    box-sizing: border-box !important;
+    cursor: text !important;
+    user-select: text !important;
+}
+
+/* ======================== 编辑器模式切换 - 关键修复 ======================== */
+
+/* 预览模式下的文档列 */
+.video-learning-container .document-column.preview-mode {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* 预览模式：显示文档内容，隐藏编辑器 */
+.video-learning-container .document-column.preview-mode .document-content {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer !important;
+}
+
+.video-learning-container .document-column.preview-mode .editor-container {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+/* 编辑器容器 */
+.video-learning-container .document-column .editor-container {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+    display: none !important; /* 默认隐藏，通过JavaScript根据模式显示 */
+    flex-direction: column !important;
+    background: transparent !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+/* 编辑模式下的文档列 */
+.video-learning-container .document-column.edit-mode {
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    overflow: auto !important;
+}
+
+/* 编辑模式：显示编辑器，隐藏文档内容 */
+.video-learning-container .document-column.edit-mode .document-content {
+    display: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+}
+
+.video-learning-container .document-column.edit-mode .editor-container {
+    display: flex !important;
+    flex-direction: column !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* ======================== 编辑器布局 ======================== */
+
+/* 编辑器工具栏 - 固定高度，不压缩 */
+.video-learning-container .editor-toolbar {
+    display: flex !important;
+    align-items: center !important;
+    padding: 8px 10px !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--background-modifier-border) !important;
+    gap: 5px !important;
+    flex-wrap: wrap !important;
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    flex-shrink: 0 !important;
+    z-index: 5 !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+/* 编辑器内容区域 - 关键：占据剩余空间 */
+.video-learning-container .editor-content {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    overflow: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 编辑器包装器 */
+.video-learning-container .editor-wrapper {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    overflow: auto !important;
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 1 1 auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 编辑器区域 */
+.video-learning-container .editor-area {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    overflow: auto !important;
+    position: relative !important;
+    display: flex !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 嵌入式编辑器 - 填充整个区域 */
+.video-learning-container .embedded-editor {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    font-family: var(--font-monospace) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    background: transparent !important;
+    color: var(--text-normal) !important;
+    border: none !important;
+    outline: none !important;
+    resize: none !important;
+    padding: 15px !important;
+    box-sizing: border-box !important;
+    overflow: auto !important;
+    display: block !important;
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+    cursor: text !important;
+    user-select: text !important;
+}
+
+/* 编辑器状态栏 - 固定高度，不压缩 */
+.video-learning-container .editor-status-bar {
+    display: flex !important;
+    align-items: center !important;
+    padding: 6px 10px !important;
+    background: transparent !important;
+    border-top: 1px solid var(--background-modifier-border) !important;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    gap: 2px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+    max-height: 28px !important;
+    flex-shrink: 0 !important;
+    z-index: 5 !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+}
+
+/* 工具栏按钮 */
+.video-learning-container .toolbar-btn {
+    padding: 4px 8px !important;
+    background: var(--background-primary) !important;
+    border: 0px solid var(--background-modifier-border) !important;
+    border-radius: 15px !important;
+    color: var(--text-normal) !important;
+    font-size: 12px !important;
+    cursor: pointer !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 32px !important;
+    height: 28px !important;
+    transition: all 0.2s ease !important;
+    margin: 0 !important;
+}
+
+.video-learning-container .toolbar-btn:hover {
+    background: var(--background-modifier-hover) !important;
+    border-color: var(--interactive-accent) !important;
+}
+
+.video-learning-container .toolbar-separator {
+    color: var(--text-muted) !important;
+    margin: 0 2px !important;
+    opacity: 0.3 !important;
+}
+
+/* 状态栏分隔线 */
+.video-learning-container .status-separator {
+    opacity: 0.3 !important;
+    margin: 0 8px !important;
+}
+
+
+
+/* ======================== CodeMirror编辑器样式 ======================== */
+
+.video-learning-container .CodeMirror {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    font-family: var(--font-monospace) !important;
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    background: transparent !important;
+    color: var(--text-normal) !important;
+    border: none !important;
+    outline: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.video-learning-container .CodeMirror-scroll {
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    overflow: auto !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+.video-learning-container .CodeMirror-gutters {
+    background: var(--background-secondary) !important;
+    border-right: 0px solid var(--background-modifier-border) !important;
+}
+
+.video-learning-container .CodeMirror-linenumber {
+    color: var(--text-muted) !important;
+    padding: 0 5px !important;
+    min-width: 20px !important;
+}
+
+.video-learning-container .CodeMirror-cursor {
+    border-left: 2px solid var(--text-accent) !important;
+}
+
+.video-learning-container .CodeMirror-selected {
+    background: var(--text-selection) !important;
+}
+
+.video-learning-container .CodeMirror-activeline-background {
+    background: var(--background-secondary) !important;
+}
+
+.video-learning-container .CodeMirror-matchingbracket {
+    background: var(--interactive-accent) !important;
+    color: var(--text-on-accent) !important;
+}
+
+.video-learning-container .CodeMirror-nonmatchingbracket {
+    background: var(--background-modifier-error) !important;
+    color: var(--text-error) !important;
+}
+
+/* ======================== Markdown内容样式 ======================== */
+
+.video-learning-container .document-content h1,
+.video-learning-container .document-content h2,
+.video-learning-container .document-content h3,
+.video-learning-container .document-content h4,
+.video-learning-container .document-content h5,
+.video-learning-container .document-content h6 {
+    margin-top: 1.8em !important;
+    margin-bottom: 0.8em !important;
+    color: var(--text-title) !important;
+    font-weight: 600 !important;
+    line-height: 1.3 !important;
+    position: relative !important;
+    cursor: pointer !important;
+}
+
+.video-learning-container .document-content h1:hover,
+.video-learning-container .document-content h2:hover,
+.video-learning-container .document-content h3:hover,
+.video-learning-container .document-content h4:hover,
+.video-learning-container .document-content h5:hover,
+.video-learning-container .document-content h6:hover {
+    color: var(--text-accent) !important;
+}
+
+.video-learning-container .document-content h1 {
+    font-size: 2.2em !important;
+    border-bottom: 2px solid var(--background-modifier-border) !important;
+    padding-bottom: 0.3em !important;
+    margin-top: 0 !important;
+}
+
+.video-learning-container .document-content h2 {
+    font-size: 1.8em !important;
+    border-bottom: 1px solid var(--background-modifier-border) !important;
+    padding-bottom: 0.3em !important;
+}
+
+.video-learning-container .document-content p {
+    margin: 1.2em 0 !important;
+    line-height: 1.8 !important;
+    cursor: text !important;
+    user-select: text !important;
+}
+
+.video-learning-container .document-content ul,
+.video-learning-container .document-content ol {
+    margin: 1.2em 0 !important;
+    padding-left: 2.2em !important;
+}
+
+.video-learning-container .document-content li {
+    margin: 0.6em 0 !important;
+    line-height: 1.7 !important;
+}
+
+.video-learning-container .document-content code {
+    background: var(--background-secondary) !important;
+    padding: 0.2em 0.5em !important;
+    border-radius: 4px !important;
+    font-family: var(--font-monospace) !important;
+    font-size: 0.9em !important;
+    border: 1px solid var(--background-modifier-border) !important;
+}
+
+.video-learning-container .document-content pre {
+    background: var(--background-secondary) !important;
+    padding: 1.2em !important;
+    border-radius: 8px !important;
+    overflow-x: auto !important;
+    margin: 1.8em 0 !important;
+    border: 1px solid var(--background-modifier-border) !important;
+}
+
+.video-learning-container .document-content blockquote {
+    margin: 1.8em 0 !important;
+    padding: 1.2em 1.8em !important;
+    border-left: 4px solid var(--interactive-accent) !important;
+    background: var(--background-secondary) !important;
+    border-radius: 0 8px 8px 0 !important;
+    font-style: italic !important;
+}
+
+.video-learning-container .document-content a {
+    color: var(--text-accent) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid transparent !important;
+    padding: 0 2px !important;
+    border-radius: 2px !important;
+    cursor: pointer !important;
+}
+
+.video-learning-container .document-content a:hover {
+    border-bottom-color: var(--text-accent) !important;
+    background-color: rgba(var(--text-accent-rgb), 0.1) !important;
+}
+
+/* 空文档提示 */
+.video-learning-container .empty-document-message {
+    text-align: center !important;
+    padding: 60px 20px !important;
+    color: var(--text-muted) !important;
+    font-size: 1.2em !important;
+    opacity: 0.7 !important;
+    cursor: pointer !important;
+}
+
+/* ======================== 滚动条样式 ======================== */
+
+/* 文档内容滚动条 */
+.video-learning-container .document-content::-webkit-scrollbar {
+    width: 10px !important;
+}
+
+.video-learning-container .document-content::-webkit-scrollbar-track {
+    background: var(--background-primary) !important;
+}
+
+.video-learning-container .document-content::-webkit-scrollbar-thumb {
+    background: var(--background-modifier-border) !important;
+    border-radius: 5px !important;
+    border: 2px solid var(--background-primary) !important;
+}
+
+.video-learning-container .document-content::-webkit-scrollbar-thumb:hover {
+    background: var(--interactive-accent) !important;
+}
+
+/* 编辑器内容滚动条 */
+.video-learning-container .editor-content::-webkit-scrollbar {
+    width: 8px !important;
+    height: 8px !important;
+}
+
+.video-learning-container .editor-content::-webkit-scrollbar-track {
+    background: var(--background-primary) !important;
+}
+
+.video-learning-container .editor-content::-webkit-scrollbar-thumb {
+    background: var(--background-modifier-border) !important;
+    border-radius: 4px !important;
+}
+
+.video-learning-container .editor-content::-webkit-scrollbar-thumb:hover {
+    background: var(--interactive-accent) !important;
+}
+
+/* ======================== 加载状态 ======================== */
+
+.video-learning-container .video-loading,
+.video-learning-container .image-loading {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    color: var(--text-normal) !important;
+    font-size: 14px !important;
+    background: var(--background-primary-alt) !important;
+    padding: 10px 20px !important;
+    border-radius: 8px !important;
+    z-index: 5 !important;
+    border: 1px solid var(--background-modifier-border) !important;
+}
+
+/* ======================== 关键修复：确保编辑器正确显示 ======================== */
+
+/* 强制确保编辑模式下编辑器容器正确显示 */
+.video-learning-container .document-column.edit-mode .editor-container {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: 100% !important;
+    width: 100% !important;
+    position: relative !important;
+}
+
+/* 强制确保编辑模式下CodeMirror正确显示 */
+.video-learning-container .document-column.edit-mode .CodeMirror {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: 100% !important;
+    min-height: 1px !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* 确保编辑模式下编辑器内容区域正确显示 */
+.video-learning-container .document-column.edit-mode .editor-content {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    height: 100% !important;
+    width: 100% !important;
+}
+
+/* 确保编辑模式下编辑器区域正确显示 */
+.video-learning-container .document-column.edit-mode .editor-area {
+    height: 100% !important;
+    min-height: 1px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+/* ======================== 编辑模式：隐藏媒体占位符 ======================== */
+
+/* 在编辑模式下隐藏Obsidian实时预览中的图片、视频、嵌入等媒体元素
+   注意：使用 visibility:hidden 而非 display:none，保持行高以确保滚动联动正确 */
+.video-learning-container .document-column.edit-mode .cm-image,
+.video-learning-container .document-column.edit-mode .cm-embed,
+.video-learning-container .document-column.edit-mode .internal-embed,
+.video-learning-container .document-column.edit-mode .image-embed,
+.video-learning-container .document-column.edit-mode .markdown-embed,
+.video-learning-container .document-column.edit-mode .embed-wrapper,
+.video-learning-container .document-column.edit-mode .media-embed,
+.video-learning-container .document-column.edit-mode img,
+.video-learning-container .document-column.edit-mode video,
+.video-learning-container .document-column.edit-mode iframe,
+.video-learning-container .document-column.edit-mode .markdown-preview-image,
+.video-learning-container .document-column.edit-mode [class*="embed"],
+.video-learning-container .document-column.edit-mode .cm-line .internal-embed,
+.video-learning-container .document-column.edit-mode .cm-line .image-embed,
+.video-learning-container .document-column.edit-mode .cm-line img,
+.video-learning-container .document-column.edit-mode .cm-line video,
+.video-learning-container .document-column.edit-mode .cm-line iframe {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* 隐藏Obsidian实时预览中带有媒体类名的span/div元素 */
+.video-learning-container .document-column.edit-mode span[class*="image"],
+.video-learning-container .document-column.edit-mode span[class*="embed"],
+.video-learning-container .document-column.edit-mode span[class*="video"],
+.video-learning-container .document-column.edit-mode div[class*="image"],
+.video-learning-container .document-column.edit-mode div[class*="embed"],
+.video-learning-container .document-column.edit-mode div[class*="video"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* ---- 新增：隐藏 duallink-gallery / gallery 等媒体代码块容器及折叠控件 ---- */
+
+/* 隐藏 Obsidian 实时预览（CM5）代码块容器及背景 */
+.video-learning-container .document-column.edit-mode .HyperMD-codeblock,
+.video-learning-container .document-column.edit-mode .HyperMD-codeblock-bg,
+.video-learning-container .document-column.edit-mode .HyperMD-codeblock-begin,
+.video-learning-container .document-column.edit-mode .HyperMD-codeblock-end,
+.video-learning-container .document-column.edit-mode .HyperMD-codeblock_HyperMD-codeblock-bg,
+/* 隐藏 Obsidian 新版编辑器（CM6）代码块行 */
+.video-learning-container .document-column.edit-mode .cm-line[class*="codeblock"],
+.video-learning-container .document-column.edit-mode pre,
+.video-learning-container .document-column.edit-mode code,
+/* 隐藏通用代码块包装容器 */
+.video-learning-container .document-column.edit-mode [class*="codeblock"],
+.video-learning-container .document-column.edit-mode [class*="code-block"],
+.video-learning-container .document-column.edit-mode [class*="CodeMirror-codeblock"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    pointer-events: none !important;
+}
+
+/* 隐藏代码块的折叠/展开按钮（gutter 中的 +/- 指示器） */
+.video-learning-container .document-column.edit-mode .cm-fold-indicator,
+.video-learning-container .document-column.edit-mode .CodeMirror-foldgutter,
+.video-learning-container .document-column.edit-mode .CodeMirror-foldmarker,
+.video-learning-container .document-column.edit-mode .cm-gutters [class*="fold"],
+.video-learning-container .document-column.edit-mode [class*="fold-indicator"],
+.video-learning-container .document-column.edit-mode [class*="foldWidget"],
+/* 隐藏用户截图中显示的 +/-/x 媒体容器控件（某些插件或 Obsidian 内嵌控件） */
+.video-learning-container .document-column.edit-mode [class*="embed-controls"],
+.video-learning-container .document-column.edit-mode [class*="embed-header"],
+.video-learning-container .document-column.edit-mode [class*="embed-toolbar"],
+.video-learning-container .document-column.edit-mode [class*="block-controls"],
+.video-learning-container .document-column.edit-mode [class*="code-controls"],
+.video-learning-container .document-column.edit-mode [class*="codeblock-controls"] {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+/* 兜底：强制隐藏编辑模式下 document-content 中的所有 pre/code 代码块
+   （因为 duallink-gallery 内的图片已提取到左栏，代码块本身不再需要显示） */
+.video-learning-container .document-column.edit-mode .document-content pre,
+.video-learning-container .document-column.edit-mode .document-content code {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* ======================== 预览模式：隐藏媒体代码块容器 ======================== */
+
+/* 预览模式：隐藏 duallink-gallery / gallery 等媒体代码块
+   （MarkdownRenderer 会把 ```duallink-gallery 渲染成<pre><code>，内部图片已被锚点替代） */
+.video-learning-container .document-column.preview-mode .document-content pre[class*="language-duallink"],
+.video-learning-container .document-column.preview-mode .document-content pre[class*="language-gallery"],
+.video-learning-container .document-column.preview-mode .document-content pre[class*="duallink-gallery"],
+.video-learning-container .document-column.preview-mode .document-content pre:has(code[class*="language-duallink"]),
+.video-learning-container .document-column.preview-mode .document-content pre:has(code[class*="duallink-gallery"]),
+.video-learning-container .document-column.preview-mode .document-content pre:has(code[class*="gallery"]) {
+    display: none !important;
+    visibility: hidden !important;
+    opacity: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+}
+
+/* 预览模式：代码块内的 bl-media-anchor 保持不可见（锚点仅用于滚动联动） */
+.video-learning-container .document-content pre .bl-media-anchor,
+.video-learning-container .document-content code .bl-media-anchor {
+    display: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+}
+
+/* ======================== 双击切换模式视觉反馈 ======================== */
+
+/* 双击提示 */
+.video-learning-container .document-column::after {
+    content: '双击切换编辑/预览模式' !important;
+    position: absolute !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    opacity: 0.6 !important;
+    background: transparent !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    z-index: 100 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+}
+
+.video-learning-container .document-column:hover::after {
+    opacity: 0.8 !important;
+}
+
+/* 双击动画效果 */
+.video-learning-container .document-column.preview-mode.double-click-animation,
+.video-learning-container .document-column.edit-mode.double-click-animation {
+    animation: modeSwitchPulse 0.6s ease !important;
+}
+
+@keyframes modeSwitchPulse {
+    0% {
+        box-shadow: inset 0 0 0 0 rgba(var(--interactive-accent-rgb), 0) !important;
+    }
+    50% {
+        box-shadow: inset 0 0 0 20px rgba(var(--interactive-accent-rgb), 0.1) !important;
+    }
+    100% {
+        box-shadow: inset 0 0 0 0 rgba(var(--interactive-accent-rgb), 0) !important;
+    }
+}
+
+/* ======================== 响应式设计 ======================== */
+
+@media (max-width: 1024px) {
+    .video-learning-container {
+        flex-direction: column !important;
+    }
+    
+    .video-learning-container .media-column,
+    .video-learning-container .document-column {
+        width: 100% !important;
+        flex: 0 0 50% !important;
+    }
+    
+    .video-learning-container .document-content {
+        padding: 20px !important;
+        max-width: 100% !important;
+    }
+    
+    .video-learning-container .document-content h1 {
+        font-size: 1.8em !important;
+    }
+    
+    .video-learning-container .document-content h2 {
+        font-size: 1.5em !important;
+    }
+    
+    /* 隐藏双击提示 */
+    .video-learning-container .document-column::after {
+        display: none !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .video-learning-container .document-content {
+        padding: 15px !important;
+        font-size: 0.95em !important;
+    }
+    
+    .video-learning-container .document-content h1 {
+        font-size: 1.6em !important;
+    }
+    
+    .video-learning-container .document-content h2 {
+        font-size: 1.4em !important;
+    }
+    
+    .video-learning-container .custom-video-controls {
+        padding: 8px 12px !important;
+        gap: 8px !important;
+    }
+    
+    .video-learning-container .custom-video-controls .control-btn {
+        padding: 4px 8px !important;
+        font-size: 12px !important;
+        min-width: 50px !important;
+        height: 28px !important;
+    }
+    
+    .video-learning-container .custom-video-controls .current-time,
+    .video-learning-container .custom-video-controls .duration-time {
+        font-size: 11px !important;
+        min-width: 45px !important;
+    }
+    
+    .video-learning-container .custom-video-controls .volume-slider {
+        width: 50px !important;
+    }
+    
+    .video-learning-container .video-stats {
+        font-size: 10px !important;
+        padding: 4px 8px !important;
+    }
+    
+    .video-learning-container .video-player,
+    .video-learning-container .online-video-player,
+    .video-learning-container .media-image {
+        max-height: 60vh !important;
+    }
+    
+    /* 编辑器响应式 */
+    .video-learning-container .editor-toolbar {
+        padding: 6px 8px !important;
+        gap: 3px !important;
+        min-height: 36px !important;
+        max-height: 72px !important;
+        overflow-x: auto !important;
+        overflow-y: hidden !important;
+        white-space: nowrap !important;
+        flex-wrap: nowrap !important;
+    }
+    
+    .video-learning-container .toolbar-btn {
+        padding: 3px 6px !important;
+        font-size: 11px !important;
+        min-width: 28px !important;
+        height: 26px !important;
+        min-height: 26px !important;
+        max-width: 80px !important;
+        flex-shrink: 0 !important;
+    }
+    
+    .video-learning-container .embedded-editor,
+    .video-learning-container .CodeMirror {
+        font-size: 16px !important;
+        padding: 12px !important;
+    }
+    
+    /* 极窄屏幕下的工具栏优化 */
+    @media (max-width: 480px) {
+        .video-learning-container .editor-toolbar {
+            padding: 4px 6px !important;
+            gap: 2px !important;
+            min-height: 32px !important;
+            max-height: 64px !important;
+        }
+        
+        .video-learning-container .toolbar-btn {
+            padding: 2px 4px !important;
+            font-size: 10px !important;
+            min-width: 24px !important;
+            height: 24px !important;
+            min-height: 24px !important;
+            max-width: 60px !important;
+        }
+        
+        /* 隐藏部分不重要的工具栏分隔符 */
+        .video-learning-container .toolbar-separator:nth-child(odd) {
+            display: none !important;
+        }
+        
+        .video-learning-container .document-content {
+            padding: 12px !important;
+        }
+    }
+}
+
+/* 中等屏幕响应式 */
+@media (min-width: 769px) and (max-width: 1024px) {
+    .video-learning-container .editor-toolbar {
+        padding: 7px 9px !important;
+        gap: 4px !important;
+        max-height: 72px !important;
+    }
+    
+    .video-learning-container .toolbar-btn {
+        padding: 3px 7px !important;
+        font-size: 11px !important;
+        min-width: 30px !important;
+        height: 27px !important;
+        max-width: 90px !important;
+    }
+}
+
+/* 编辑器内容区域响应式优化 */
+.video-learning-container .editor-content {
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    height: 100% !important;
+    min-height: 200px !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* 确保在窄屏幕下编辑器区域正确滚动 */
+@media (max-width: 768px) {
+    .video-learning-container .editor-content {
+        min-height: 150px !important;
+    }
+    
+    .video-learning-container .embedded-editor,
+    .video-learning-container .CodeMirror {
+        min-height: 150px !important;
+    }
+}
+
+/* 防溢出保护 */
+.video-learning-container * {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* 工具栏按钮溢出保护 */
+.video-learning-container .editor-toolbar .toolbar-btn {
+    max-width: min-content !important;
+}
+
+/* ======================== 全屏样式 ======================== */
+
+.video-learning-container:fullscreen,
+.video-learning-container:-webkit-full-screen,
+.video-learning-container:-moz-full-screen {
+    background: var(--background-primary) !important;
+    flex-direction: column !important;
+}
+
+.video-learning-container:fullscreen .media-column,
+.video-learning-container:-webkit-full-screen .media-column,
+.video-learning-container:-moz-full-screen .media-column {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    height: 100% !important;
+}
+
+.video-learning-container:fullscreen .document-column,
+.video-learning-container:-webkit-full-screen .document-column,
+.video-learning-container:-moz-full-screen .document-column {
+    display: none !important;
+}
+
+/* ======================== 最终修复：确保编辑器可见性 ======================== */
+
+/* 确保编辑器在显示时有内容 */
+.video-learning-container .embedded-editor:not(:empty) {
+    color: var(--text-normal) !important;
+}
+
+/* 确保编辑器内文字可编辑 */
+.video-learning-container .embedded-editor:focus,
+.video-learning-container .CodeMirror-focused {
+    outline: none !important;
+    border: none !important;
+}
+
+/* 修复：防止其他CSS覆盖 */
+.workspace-split.mod-root .workspace-leaf .view-content .video-learning-container {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    z-index: 1000 !important;
+}
+
+/* 强制覆盖Obsidian默认样式 */
+/* 注意：不能使用 all:initial 重置容器，否则会把容器的 display:flex/overflow 等
+   布局属性全部重置为初始值，破坏双栏与滚动布局，导致文档内容显示不全。 */
+
+/* 确保编辑器不会被隐藏 */
+[class*="video-learning"] [class*="editor"] {
+    visibility: visible !important;
+    opacity: 1 !important;
+    display: flex !important;
+}
+
+/* 修复：确保编辑器内容不被隐藏 */
+.video-learning-container textarea.embedded-editor {
+    visibility: visible !important;
+    opacity: 1 !important;
+    color: var(--text-normal) !important;
+    background: transparent !important;
+}
+
+/* 双击切换模式状态提示 */
+.video-learning-container .mode-switch-indicator {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    background: var(--background-primary) !important;
+    color: var(--text-accent) !important;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    z-index: 1000 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    animation: fadeInOut 2s ease !important;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+}
+
+/* 在 styles.css 末尾添加以下样式 */
+
+/* ======================== 双击切换模式动画 ======================== */
+
+/* 双击动画效果 */
+.video-learning-container .document-column.double-click-animation {
+    animation: modeSwitchPulse 0.6s ease !important;
+}
+
+@keyframes modeSwitchPulse {
+    0% {
+        box-shadow: inset 0 0 0 0 rgba(var(--interactive-accent-rgb), 0) !important;
+    }
+    50% {
+        box-shadow: inset 0 0 0 20px rgba(var(--interactive-accent-rgb), 0.1) !important;
+    }
+    100% {
+        box-shadow: inset 0 0 0 0 rgba(var(--interactive-accent-rgb), 0) !important;
+    }
+}
+
+/* 双击提示 */
+.video-learning-container .double-click-hint {
+    position: absolute !important;
+    bottom: 10px !important;
+    right: 10px !important;
+    font-size: 11px !important;
+    color: var(--text-muted) !important;
+    opacity: 0.6 !important;
+    background: var(--background-primary) !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    z-index: 100 !important;
+    pointer-events: none !important;
+    transition: opacity 0.3s ease !important;
+    display: block !important;
+}
+
+.video-learning-container .document-column:hover .double-click-hint {
+    opacity: 0.8 !important;
+}
+
+/* 模式切换指示器 */
+.video-learning-container .mode-switch-indicator {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    background: var(--background-primary) !important;
+    color: var(--text-accent) !important;
+    padding: 8px 16px !important;
+    border-radius: 8px !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    z-index: 1000 !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    animation: fadeInOut 2s ease !important;
+}
+
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+}
+
+/* ======================== 响应式设计中的隐藏提示 ======================== */
+
+@media (max-width: 1024px) {
+    .video-learning-container .double-click-hint {
+        display: none !important;
+    }
+}
+
+/* ============================================================
+   杂志感改造（Editorial / Magazine · 经典编辑风）
+   设计语言：衬线字体 · 黄金分割栏比 · 细线装饰 · 克制留白
+   此区块追加在文件末尾，覆盖上方基础样式，可整体删除回退
+   ============================================================ */
+
+.video-learning-container {
+    --mag-serif: Georgia, 'Times New Roman', 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', SimSun, serif;
+    --mag-mono: 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Consolas, monospace;
+    --mag-line: rgba(128, 128, 128, 0.22);
+    --mag-accent: var(--interactive-accent);
+    background: transparent !important;
+}
+
+/* ---- 中缝：杂志页间折痕 ---- */
+.video-learning-container .media-column {
+    border-right: 1px solid var(--mag-line) !important;
+}
+
+/* ---- 媒体栏：顶部栏目标签 + 图版留白 ---- */
+.video-learning-container .media-column::before {
+    content: 'MEDIA · 媒体';
+    position: relative !important;
+    display: block !important;
+    padding: 9px 16px 8px !important;
+    font-family: var(--mag-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.35em !important;
+    color: var(--text-muted) !important;
+    z-index: 30 !important;
+    pointer-events: none !important;
+    background: linear-gradient(to right, transparent, var(--mag-line), transparent) bottom center / 100% 2px no-repeat !important;
+    flex-shrink: 0 !important;
+}
+
+.video-learning-container .media-container {
+    padding: 24px 26px 30px !important;
+}
+
+/* ---- 媒体大图版块：杂志插页卡片 ---- */
+.video-learning-container .video-wrapper,
+.video-learning-container .online-video-wrapper {
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 6px !important;
+    background: #000 !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 44px -24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.video-learning-container .image-container {
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 6px !important;
+    background: transparent !important;
+    padding: 14px !important;
+    box-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.05),
+        0 18px 44px -24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* ---- 控制条：细线分隔的极简排版 ---- */
+.video-learning-container .custom-video-controls {
+    padding: 8px 16px !important;
+    background: transparent !important;
+    border-top: 1px solid var(--mag-line) !important;
+    gap: 8px !important;
+}
+
+.video-learning-container .custom-video-controls .controls-bottom .controls-left .control-btn,
+.video-learning-container .custom-video-controls .controls-bottom .controls-center .control-btn,
+.video-learning-container .custom-video-controls .controls-bottom .controls-right .control-btn {
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-bottom: 1px solid transparent !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    font-family: var(--mag-mono) !important;
+    font-size: 11px !important;
+    letter-spacing: 0.06em !important;
+    color: var(--text-muted) !important;
+    height: 26px !important;
+    padding: 4px 8px !important;
+    min-width: auto !important;
+    transition: color 0.15s, border-color 0.15s !important;
+}
+
+.video-learning-container .custom-video-controls .controls-bottom .controls-left .control-btn:hover,
+.video-learning-container .custom-video-controls .controls-bottom .controls-center .control-btn:hover,
+.video-learning-container .custom-video-controls .controls-bottom .controls-right .control-btn:hover {
+    background: var(--background-modifier-hover) !important;
+    color: var(--mag-accent) !important;
+    border-color: var(--mag-accent) !important;
+}
+
+/* 播放按钮：唯一实心焦点 */
+.video-learning-container .custom-video-controls .controls-bottom .controls-left .control-btn-play {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    border-radius: 8px !important;
+    background: var(--mag-accent) !important;
+    color: var(--text-on-accent) !important;
+    border: none !important;
+    box-shadow: none !important;
+    font-size: 12px !important;
+    padding: 0 !important;
+}
+
+.video-learning-container .custom-video-controls .controls-bottom .controls-left .control-btn-play:hover {
+    opacity: 0.85 !important;
+    background: var(--mag-accent) !important;
+    color: var(--text-on-accent) !important;
+    border-bottom: none !important;
+}
+
+/* 逐帧按钮：更轻的角引号 */
+.video-learning-container .custom-video-controls .controls-bottom .controls-left .control-btn-frame {
+    font-size: 15px !important;
+    padding: 4px 6px !important;
+}
+
+/* 组间竖线分隔符 */
+.video-learning-container .custom-video-controls .controls-divider {
+    width: 1px !important;
+    height: 16px !important;
+    background: var(--mag-line) !important;
+    flex-shrink: 0 !important;
+}
+
+/* ---- 多媒体的上/下一个切换条（衬线图标风） ---- */
+.video-learning-container .media-controls {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    padding: 12px 0 !important;
+    border-top: 0 !important;
+    border-bottom: 0 !important;
+    background: transparent !important;
+    flex-shrink: 0 !important;
+}
+
+.video-learning-container .media-controls .media-prev,
+.video-learning-container .media-controls .media-next {
+    background: transparent !important;
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 8px !important;
+    box-shadow: none !important;
+    width: 28px !important;
+    height: 28px !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-size: 16px !important;
+    color: var(--text-muted) !important;
+    cursor: pointer !important;
+    transition: color 0.15s, border-color 0.15s !important;
+}
+
+.video-learning-container .media-controls .media-prev:hover,
+.video-learning-container .media-controls .media-next:hover {
+    color: var(--mag-accent) !important;
+    border-color: var(--mag-accent) !important;
+    background: var(--background-modifier-hover) !important;
+}
+
+/* 媒体类型名：衬线斜体 */
+.video-learning-container .media-controls .media-type-name {
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 15px !important;
+    color: var(--text-normal) !important;
+}
+
+/* 圆点索引 */
+.video-learning-container .media-controls .media-dots {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+.video-learning-container .media-controls .media-dot {
+    width: 5px !important;
+    height: 5px !important;
+    border-radius: 999px !important;
+    background: var(--mag-line) !important;
+    display: inline-block !important;
+}
+
+.video-learning-container .media-controls .media-dot.active {
+    background: var(--mag-accent) !important;
+}
+
+/* 页码：等宽大字距 */
+.video-learning-container .media-controls .media-page-info {
+    font-family: var(--mag-mono) !important;
+    font-size: 12px !important;
+    letter-spacing: 0.12em !important;
+    color: var(--text-muted) !important;
+}
+
+/* ---- 文档栏：杂志页眉（编辑模式下隐藏；静态定位，避免遮挡正文顶部） ---- */
+.video-learning-container .document-column.preview-mode::before {
+    content: 'ARTICLE · 文档';
+    position: static !important;
+    padding: 9px 20px 8px !important;
+    font-family: var(--mag-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.35em !important;
+    color: var(--text-muted) !important;
+    border-bottom: 1px solid var(--mag-line) !important;
+    background: transparent !important;
+    z-index: 20 !important;
+    flex-shrink: 0 !important;
+}
+
+.video-learning-container .document-column.edit-mode::before {
+    display: none !important;
+}
+
+/* 修复：隐藏旧的 ::after 双击提示（与 JS 创建的提示重复） */
+.video-learning-container .document-column::after {
+    display: none !important;
+}
+
+/* ---- 文档正文：杂志栏排版 ---- */
+.video-learning-container .document-content {
+    max-width: 720px !important;
+    width: 100% !important;
+    margin: 0 auto !important;
+    padding: 44px 48px 72px !important;
+    font-family: var(--mag-serif) !important;
+    font-size: 15.5px !important;
+    line-height: 1.95 !important;
+    letter-spacing: 0.01em !important;
+    color: var(--text-normal) !important;
+    background: transparent !important;
+    counter-reset: magsec;
+}
+
+/* ---- 标题体系：杂志大标题 + 栏目编号 ---- */
+.video-learning-container .document-content h1 {
+    font-family: var(--mag-serif) !important;
+    font-size: 2.5em !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.015em !important;
+    border-bottom: 2px solid var(--mag-line) !important;
+    padding-bottom: 0.45em !important;
+    margin: 0 0 1.6em !important;
+}
+
+.video-learning-container .document-content h2 {
+    font-family: var(--mag-serif) !important;
+    font-size: 1.55em !important;
+    font-weight: 600 !important;
+    border-bottom: 1px solid var(--mag-line) !important;
+    padding-bottom: 0.35em !important;
+    margin: 2.2em 0 0.9em !important;
+}
+
+.video-learning-container .document-content h2::before {
+    counter-increment: magsec;
+    content: counter(magsec, decimal-leading-zero);
+    font-family: var(--mag-mono) !important;
+    font-size: 0.62em !important;
+    font-weight: 400 !important;
+    letter-spacing: 0.2em !important;
+    color: var(--mag-accent) !important;
+    margin-right: 0.9em !important;
+    vertical-align: 0.18em !important;
+}
+
+.video-learning-container .document-content h3 {
+    font-family: var(--mag-serif) !important;
+    font-size: 1.18em !important;
+    font-style: italic !important;
+    font-weight: 600 !important;
+    margin: 1.8em 0 0.7em !important;
+}
+
+.video-learning-container .document-content h4,
+.video-learning-container .document-content h5,
+.video-learning-container .document-content h6 {
+    font-family: var(--mag-mono) !important;
+    font-size: 0.85em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.14em !important;
+    text-transform: uppercase !important;
+    color: var(--text-muted) !important;
+    margin: 1.6em 0 0.6em !important;
+}
+
+/* ---- 正文段落 ---- */
+.video-learning-container .document-content p {
+    margin: 1.4em 0 !important;
+    line-height: 1.95 !important;
+}
+
+/* 首字下沉：仅作用于正文首段，杂志感点睛 */
+.video-learning-container .document-content > p:first-of-type::first-letter {
+    font-family: var(--mag-serif) !important;
+    font-size: 3.4em !important;
+    font-weight: 700 !important;
+    float: left !important;
+    line-height: 0.82 !important;
+    padding: 4px 10px 0 0 !important;
+    color: var(--mag-accent) !important;
+}
+
+/* ---- 引用块：引言框 ---- */
+.video-learning-container .document-content blockquote {
+    position: relative !important;
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 1.12em !important;
+    line-height: 1.8 !important;
+    color: var(--text-muted) !important;
+    border-left: 3px solid var(--mag-accent) !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    padding: 0.3em 0 0.3em 1.6em !important;
+    margin: 2em 0 !important;
+}
+
+.video-learning-container .document-content blockquote::before {
+    content: '\201C';
+    position: absolute !important;
+    left: -0.12em !important;
+    top: -0.38em !important;
+    font-size: 2.6em !important;
+    line-height: 1 !important;
+    font-family: var(--mag-serif) !important;
+    color: var(--mag-accent) !important;
+    opacity: 0.35 !important;
+}
+
+.video-learning-container .document-content blockquote p {
+    margin: 0.5em 0 !important;
+}
+
+/* ---- 列表 ---- */
+.video-learning-container .document-content ul,
+.video-learning-container .document-content ol {
+    margin: 1.2em 0 !important;
+    padding-left: 1.8em !important;
+}
+
+.video-learning-container .document-content li {
+    margin: 0.55em 0 !important;
+    line-height: 1.85 !important;
+}
+
+.video-learning-container .document-content li::marker {
+    color: var(--mag-accent) !important;
+}
+
+/* ---- 代码 ---- */
+.video-learning-container .document-content code {
+    font-family: var(--mag-mono) !important;
+    font-size: 0.88em !important;
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 3px !important;
+    padding: 0.15em 0.45em !important;
+}
+
+.video-learning-container .document-content pre {
+    font-family: var(--mag-mono) !important;
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 6px !important;
+    padding: 1.4em 1.6em !important;
+    overflow-x: auto !important;
+}
+
+/* ---- 分割线：杂志装饰线 ---- */
+.video-learning-container .document-content hr {
+    border: none !important;
+    height: 1px !important;
+    background: var(--mag-line) !important;
+    width: 60% !important;
+    margin: 3em auto !important;
+    position: relative !important;
+}
+
+.video-learning-container .document-content hr::after {
+    content: '\25C6';
+    position: absolute !important;
+    left: 50% !important;
+    top: 50% !important;
+    transform: translate(-50%, -50%) !important;
+    font-size: 9px !important;
+    color: var(--mag-accent) !important;
+    background: var(--background-primary) !important;
+    padding: 0 12px !important;
+}
+
+/* ---- 链接 ---- */
+.video-learning-container .document-content a {
+    color: var(--mag-accent) !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid var(--mag-line) !important;
+    padding: 0 1px !important;
+    border-radius: 0 !important;
+    transition: border-bottom-color 0.2s ease !important;
+}
+
+.video-learning-container .document-content a:hover {
+    border-bottom-color: var(--mag-accent) !important;
+    background: transparent !important;
+}
+
+/* ---- 双击提示：EDIT 胶囊 ---- */
+.video-learning-container .double-click-hint {
+    font-family: var(--mag-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.24em !important;
+    border: 1px solid var(--mag-line) !important;
+    border-radius: 2px !important;
+    padding: 5px 10px !important;
+    background: var(--background-primary) !important;
+}
+
+/* ---- 空状态：未找到媒体 ---- */
+.video-learning-container .no-media-message div {
+    font-family: var(--mag-serif) !important;
+}
+
+/* ---- 响应式：窄屏下收紧杂志留白 ---- */
+@media (max-width: 768px) {
+    .video-learning-container .media-container {
+        padding: 46px 14px 20px !important;
+    }
+
+    .video-learning-container .media-column::before {
+        padding: 8px 12px 7px !important;
+    }
+
+    .video-learning-container .document-column.preview-mode::before {
+        display: none !important;
+    }
+
+    .video-learning-container .document-content {
+        padding: 26px 20px 48px !important;
+        font-size: 15px !important;
+    }
+
+    .video-learning-container .custom-video-controls .controls-divider {
+        margin: 0 4px !important;
+    }
+
+    .video-learning-container .media-controls {
+        gap: 8px !important;
+    }
+
+    .video-learning-container .media-controls .media-page-info {
+        font-size: 11px !important;
+    }
+
+    .video-learning-container .media-controls .media-prev,
+    .video-learning-container .media-controls .media-next {
+        width: 24px !important;
+        height: 24px !important;
+    }
+}
+
+/* ======================== 右栏滚动联动：媒体锚点 ======================== */
+
+/* 预览模式：媒体原位置的不可见锚点（占位不占高度，仅用于滚动定位） */
+.video-learning-container .document-content .bl-media-anchor {
+    display: block !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    float: none !important;
+}
+
+/* ======================== 右栏预览模式：隐藏所有媒体元素 ======================== */
+
+/* 预览模式下，隐藏右栏中 Obsidian 渲染的所有媒体元素（图片/视频/iframe/嵌入），
+   仅保留 .bl-media-anchor 用于滚动联动定位 */
+.video-learning-container .document-content .image-embed,
+.video-learning-container .document-content img,
+.video-learning-container .document-content video,
+.video-learning-container .document-content iframe,
+.video-learning-container .document-content .markdown-embed,
+.video-learning-container .document-content .embed-wrapper,
+.video-learning-container .document-content .media-embed,
+.video-learning-container .document-content .internal-embed,
+.video-learning-container .document-content [class*="embed"] {
+    display: none !important;
+    visibility: hidden !important;
+    height: 0 !important;
+    width: 0 !important;
+    max-height: 0 !important;
+    max-width: 0 !important;
+    min-height: 0 !important;
+    min-width: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    overflow: hidden !important;
+    position: absolute !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+    z-index: -1 !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* 预览模式下，彻底隐藏媒体元素的伪元素（Obsidian 通过 ::before 渲染占位符图标） */
+.video-learning-container .document-content .image-embed::before,
+.video-learning-container .document-content .image-embed::after,
+.video-learning-container .document-content .internal-embed::before,
+.video-learning-container .document-content .internal-embed::after,
+.video-learning-container .document-content .markdown-embed::before,
+.video-learning-container .document-content .markdown-embed::after,
+.video-learning-container .document-content .embed-wrapper::before,
+.video-learning-container .document-content .embed-wrapper::after,
+.video-learning-container .document-content .media-embed::before,
+.video-learning-container .document-content .media-embed::after,
+.video-learning-container .document-content img::before,
+.video-learning-container .document-content img::after,
+.video-learning-container .document-content [class*="embed"]::before,
+.video-learning-container .document-content [class*="embed"]::after {
+    display: none !important;
+    content: none !important;
+    visibility: hidden !important;
+    width: 0 !important;
+    height: 0 !important;
+    opacity: 0 !important;
+    background: none !important;
+    border: none !important;
+}
+
+/* 预览模式下，隐藏 <img> 标签加载失败时的损坏图标和 alt 文本 */
+.video-learning-container .document-content img {
+    -webkit-user-select: none !important;
+    user-select: none !important;
+    speak: none !important;
+}
+
+/* ======================== 预览模式：深度隐藏 markdown-embed 容器 ======================== */
+
+/* 预览模式下，彻底隐藏 .markdown-embed 容器内的所有元素 */
+.video-learning-container .document-content .markdown-embed *,
+.video-learning-container .document-content .markdown-embed > *,
+.video-learning-container .document-content .embed-wrapper *,
+.video-learning-container .document-content .embed-wrapper > * {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    max-width: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+    position: absolute !important;
+    pointer-events: none !important;
+}
+
+/* 预览模式下，隐藏 .markdown-embed 和 .embed-wrapper 容器本身 */
+.video-learning-container .document-content .markdown-embed,
+.video-learning-container .document-content .embed-wrapper {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    max-height: 0 !important;
+    max-width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* 预览模式下，隐藏代码块形式的嵌入（如 duallink-gallery） */
+.video-learning-container .document-content pre[class*="language-"],
+.video-learning-container .document-content code[class*="language-"],
+.video-learning-container .document-content .code-block,
+.video-learning-container .document-content [class*="code-block"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    max-height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* 预览模式下，隐藏 markdown-embed 内的 pre/code 元素 */
+.video-learning-container .document-content .markdown-embed pre,
+.video-learning-container .document-content .markdown-embed code,
+.video-learning-container .document-content .embed-wrapper pre,
+.video-learning-container .document-content .embed-wrapper code {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: none !important;
+    font-size: 0 !important;
+    line-height: 0 !important;
+}
+
+/* 预览模式下，隐藏媒体相关的段落包装器（如果包含媒体元素） */
+.video-learning-container .document-content:has(> .image-embed),
+.video-learning-container .document-content p:has(> img),
+.video-learning-container .document-content p:has(> .image-embed) {
+    /* 保持段落结构但隐藏内容 */
+}
+
+/* ======================== 右栏隐藏媒体（实时阅览模式） ======================== */
+
+/* 实时预览（编辑）模式：隐藏右栏已提取的图片/视频元素。
+   注意：必须用 visibility:hidden 而非 display:none。
+   display:none 会让 CodeMirror 媒体行高度塌陷为 0，导致文档总高度变短、
+   滚动位置/高度映射错乱，顶部内容（首个标题/图片之前）被滚出视口不可见。
+   visibility:hidden 保留原布局与行高，媒体不可见但位置精确保留，滚动联动不受影响。 */
+.video-learning-container .document-column.edit-mode .cm-content .image-embed,
+.video-learning-container .document-column.edit-mode .cm-content img,
+.video-learning-container .document-column.edit-mode .cm-content video,
+.video-learning-container .document-column.edit-mode .cm-content iframe,
+.video-learning-container .document-column.edit-mode .cm-content .internal-embed,
+.video-learning-container .document-column.edit-mode .cm-content .markdown-embed,
+.video-learning-container .document-column.edit-mode .cm-content .embed-wrapper,
+.video-learning-container .document-column.edit-mode .cm-content .media-embed,
+.video-learning-container .document-column.edit-mode .cm-content [class*="embed"] {
+    visibility: hidden !important;
+    opacity: 0 !important;
+}
+
+/* 实时预览（编辑）模式：隐藏媒体元素的伪元素 */
+.video-learning-container .document-column.edit-mode .cm-content .image-embed::before,
+.video-learning-container .document-column.edit-mode .cm-content .internal-embed::before,
+.video-learning-container .document-column.edit-mode .cm-content .markdown-embed::before,
+.video-learning-container .document-column.edit-mode .cm-content .embed-wrapper::before,
+.video-learning-container .document-column.edit-mode .cm-content .media-embed::before,
+.video-learning-container .document-column.edit-mode .cm-content [class*="embed"]::before,
+.video-learning-container .document-column.edit-mode .cm-content .image-embed::after,
+.video-learning-container .document-column.edit-mode .cm-content .internal-embed::after,
+.video-learning-container .document-column.edit-mode .cm-content .markdown-embed::after,
+.video-learning-container .document-column.edit-mode .cm-content .embed-wrapper::after,
+.video-learning-container .document-column.edit-mode .cm-content .media-embed::after,
+.video-learning-container .document-column.edit-mode .cm-content [class*="embed"]::after {
+    visibility: hidden !important;
+    opacity: 0 !important;
+    content: none !important;
+    display: none !important;
+}
+
+/* ======================== 实时阅览模式：单一滚动容器修复 ======================== */
+
+/* 实时阅览模式下，Obsidian 编辑器被移入插件文档列。若外层文档列/视图容器也参与滚动，
+   会形成多层滚动容器，导致 CodeMirror 视口错乱、顶部与底部内容被裁剪。
+   这里强制只有 .cm-scroller 一个滚动容器：外层全部 overflow:hidden，
+   高度链 列 → .view-content → .cm-editor → .cm-scroller 逐层 100%。 */
+.video-learning-container .document-column.edit-mode {
+    overflow: hidden !important;
+}
+
+.video-learning-container .document-column .view-content {
+    overflow: hidden !important;
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+.video-learning-container .document-column .view-content .cm-editor {
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+.video-learning-container .document-column .view-content .cm-editor .cm-scroller {
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+}
+
+/* 中和 Obsidian 渲染器附加到文档内容容器的 frontmatter 类可能带来的布局干扰
+   （如 sticky/absolute 定位、padding 变化等），保证内容区以正常方式滚动 */
+.video-learning-container .document-content.mod-frontmatter,
+.video-learning-container .document-content.mod-ui {
+    position: static !important;
+    overflow-y: auto !important;
+    padding: 25px !important;
+}
+
+/* ============================================================
+   杂志感增强二期（A · 版式骨架层 + C · 封面与氛围层）
+   正文两端对齐 · 文章页眉页脚 · 媒体图注 · 视频封面页 · 纸张噪点 · 主题色
+   此区块追加在文件末尾，覆盖上方基础样式，可整体删除回退
+   ============================================================ */
+
+/* ---- 主题色：默认棕褐（可被 JS 内联覆盖，故此处不加 !important） ---- */
+.video-learning-container {
+    --mag-accent: #8C6B4F;
+}
+
+/* ---- 纸张噪点质感：极淡噪点，仅作用于插件容器背景 ---- */
+.video-learning-container {
+    background-color: transparent !important;
+}
+
+.theme-light .video-learning-container {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E") !important;
+    background-size: 140px 140px !important;
+}
+
+.theme-dark .video-learning-container {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' fill='%23ffffff' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E") !important;
+    background-size: 140px 140px !important;
+}
+
+/* ---- 正文两端对齐 + 中文断行优化 ---- */
+.video-learning-container .document-content p {
+    text-align: justify !important;
+    text-justify: inter-ideograph !important;
+    text-align-last: left !important;
+    overflow-wrap: break-word !important;
+}
+
+/* ---- 文章页眉：文档名（衬线斜体） + ARTICLE 标签 ---- */
+.video-learning-container .article-header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 9px 20px 8px !important;
+    border-bottom: none !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    z-index: 20 !important;
+    position: relative !important;
+}
+
+.video-learning-container .article-header::after {
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    height: 2px !important;
+    background: linear-gradient(to right, transparent, var(--mag-line), transparent) !important;
+    pointer-events: none !important;
+}
+
+.video-learning-container .article-header .article-title {
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 14px !important;
+    letter-spacing: 0.02em !important;
+    color: var(--text-normal) !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    min-width: 0 !important;
+}
+
+.video-learning-container .article-header .article-tag {
+    font-family: var(--mag-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.32em !important;
+    color: var(--text-muted) !important;
+    flex-shrink: 0 !important;
+}
+
+/* 隐藏旧的 ::before 页眉（由 JS 注入的文章页眉替代） */
+.video-learning-container .document-column.preview-mode::before {
+    display: none !important;
+}
+
+/* ---- 文章页脚：品牌标识 + 当前章节（滚动联动） ---- */
+.video-learning-container .article-footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 12px !important;
+    padding: 7px 20px !important;
+    border-top: 0 !important;
+    flex-shrink: 0 !important;
+    background: transparent !important;
+    z-index: 20 !important;
+    position: relative !important;
+}
+
+.video-learning-container .article-footer .footer-brand {
+    font-family: var(--mag-mono) !important;
+    font-size: 9px !important;
+    letter-spacing: 0.26em !important;
+    color: var(--text-muted) !important;
+    opacity: 0.75 !important;
+    flex-shrink: 0 !important;
+}
+
+.video-learning-container .article-footer .footer-section {
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 12px !important;
+    letter-spacing: 0.03em !important;
+    color: var(--text-normal) !important;
+    max-width: 55% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    text-align: right !important;
+}
+
+/* 编辑模式下隐藏页眉页脚（正文为编辑器，无预览章节） */
+.video-learning-container .document-column.edit-mode .article-header,
+.video-learning-container .document-column.edit-mode .article-footer {
+    display: none !important;
+}
+
+/* ---- 媒体图注：FIG. 编号 — 文件名 ---- */
+.video-learning-container .media-caption {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    padding: 10px 20px 12px !important;
+    border-top: 0 !important;
+    flex-shrink: 0 !important;
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 12.5px !important;
+    letter-spacing: 0.04em !important;
+    color: var(--text-muted) !important;
+    text-align: center !important;
+    background: transparent !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+.video-learning-container .media-caption .caption-label {
+    font-family: var(--mag-mono) !important;
+    font-style: normal !important;
+    font-size: 9px !important;
+    letter-spacing: 0.28em !important;
+    color: var(--mag-accent) !important;
+    flex-shrink: 0 !important;
+}
+
+/* ---- 视频封面页：播放前杂志封面排版 ---- */
+.video-learning-container .video-cover {
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: 6 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 16px !important;
+    padding: 24px !important;
+    text-align: center !important;
+    color: #f5f1e8 !important;
+    background: linear-gradient(165deg, rgba(15, 15, 15, 0.55) 0%, rgba(10, 10, 10, 0.78) 100%) !important;
+    cursor: pointer !important;
+}
+
+.video-learning-container .video-cover .cover-kicker {
+    font-family: var(--mag-mono) !important;
+    font-size: 9px !important;
+    letter-spacing: 0.42em !important;
+    text-transform: uppercase !important;
+    opacity: 0.72 !important;
+}
+
+.video-learning-container .video-cover .cover-title {
+    font-family: var(--mag-serif) !important;
+    font-size: clamp(20px, 4vw, 32px) !important;
+    font-weight: 700 !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0.01em !important;
+    max-width: 86% !important;
+    color: #f5f1e8 !important;
+}
+
+.video-learning-container .video-cover .cover-rule {
+    width: 56px !important;
+    height: 1px !important;
+    background: currentColor !important;
+    opacity: 0.6 !important;
+    margin: 2px 0 !important;
+}
+
+.video-learning-container .video-cover .cover-sub {
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 13px !important;
+    opacity: 0.8 !important;
+    color: #f5f1e8 !important;
+    max-width: 80% !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+.video-learning-container .video-cover .cover-play {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 8px !important;
+    font-family: var(--mag-mono) !important;
+    font-size: 10px !important;
+    letter-spacing: 0.3em !important;
+    color: #f5f1e8 !important;
+    border: 1px solid rgba(255, 255, 255, 0.4) !important;
+    border-radius: 8px !important;
+    padding: 9px 22px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    transition: background 0.2s ease, border-color 0.2s ease !important;
+}
+
+.video-learning-container .video-cover:hover .cover-play {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border-color: #ffffff !important;
+}
+
+/* ---- 窄屏响应式收紧 ---- */
+@media (max-width: 768px) {
+    .video-learning-container .article-header {
+        padding: 7px 14px 7px !important;
+    }
+
+    .video-learning-container .article-footer {
+        padding: 6px 14px !important;
+    }
+
+    .video-learning-container .media-caption {
+        padding: 8px 14px 10px !important;
+        font-size: 11.5px !important;
+    }
+
+    .video-learning-container .article-header .article-title {
+        font-size: 13px !important;
+    }
+}
+
+/* ======================== 表格修复：标题列与内容列分离问题 ======================== */
+
+/* 问题根源：全局 .video-learning-container * { max-width: 100% !important; }
+   会破坏 table 内部 th/td 的 table-cell 布局算法，
+   导致首列（th）被 max-width:100% 强制撑满整行，其他列被挤到下一块区域，
+   出现截图中"标题列单独在左侧，其余列在右侧"的错位现象。*/
+
+/* 表格整体：重置为标准表格布局模型，覆盖 max-width 的破坏性影响 */
+.video-learning-container .document-content table,
+.video-learning-container .document-column table {
+    display: table !important;          /* 标准表格容器，而非块级 */
+    table-layout: auto !important;      /* 自动列宽，按内容自适应 */
+    width: auto !important;             /* 不强制100%宽度，由内容决定 */
+    max-width: 100% !important;        /* 仅横向溢出时收缩 */
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    border-spacing: 0 !important;
+    margin: 1.8em 0 !important;
+    font-family: var(--mag-serif) !important;
+    font-size: 14.5px !important;
+    line-height: 1.7 !important;
+    box-sizing: border-box !important;
+    overflow-x: auto !important;
+    /* 取消 float / flex 等意外干扰 */
+    float: none !important;
+    clear: both !important;
+    position: relative !important;
+}
+
+/* thead / tbody / tfoot：标准表格行组模型 */
+.video-learning-container .document-content thead,
+.video-learning-container .document-column thead,
+.video-learning-container .document-content tbody,
+.video-learning-container .document-column tbody,
+.video-learning-container .document-content tfoot,
+.video-learning-container .document-column tfoot {
+    display: table-row-group !important;
+    width: auto !important;
+    max-width: none !important;  /* ← 关键：取消 max-width:100% 的破坏性影响 */
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* 表头块：标准表格行组 */
+.video-learning-container .document-content thead {
+    display: table-header-group !important;
+}
+
+/* 表格行 tr：标准 table-row 模型（最关键的修复点之一）
+   若被 max-width:100% + display:block 影响，tr 会变成块级，
+   导致第一列独占一行、其余列另起一行的错位。*/
+.video-learning-container .document-content tr,
+.video-learning-container .document-column tr {
+    display: table-row !important;     /* ← 核心修复：强制为 table-row */
+    width: auto !important;
+    max-width: none !important;        /* ← 关键：不能有 max-width:100% */
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    float: none !important;
+    position: static !important;
+}
+
+/* 表头单元格 th：标准 table-cell 模型
+   截图中的"区域"被单独放在左侧，正是 th 被破坏为块级元素、
+   同时 max-width:100% 导致其独占整行所致。*/
+.video-learning-container .document-content th,
+.video-learning-container .document-column th {
+    display: table-cell !important;    /* ← 核心修复：强制 table-cell */
+    width: auto !important;
+    max-width: none !important;        /* ← 关键：取消 max-width:100% */
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 10px 14px !important;
+    background: var(--background-secondary) !important;
+    border: 1px solid var(--mag-line) !important;
+    font-weight: 600 !important;
+    font-family: var(--mag-mono) !important;
+    font-size: 13px !important;
+    letter-spacing: 0.04em !important;
+    color: var(--text-normal) !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+    /* 杂志风：表头顶部加细线 */
+    border-top: 2px solid var(--mag-accent) !important;
+    position: static !important;
+    float: none !important;
+    white-space: normal !important;    /* 允许表头换行，防止窄屏撑爆 */
+    word-break: break-word !important;
+}
+
+/* 普通单元格 td：标准 table-cell 模型 */
+.video-learning-container .document-content td,
+.video-learning-container .document-column td {
+    display: table-cell !important;    /* ← 核心修复：强制 table-cell */
+    width: auto !important;
+    max-width: none !important;        /* ← 关键：取消 max-width:100% */
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    padding: 10px 14px !important;
+    border: 1px solid var(--mag-line) !important;
+    color: var(--text-normal) !important;
+    text-align: left !important;
+    vertical-align: top !important;
+    position: static !important;
+    float: none !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+    line-height: 1.75 !important;
+}
+
+/* 奇数行：斑马纹（杂志风极简配色） */
+.video-learning-container .document-content tbody tr:nth-child(odd) td,
+.video-learning-container .document-column tbody tr:nth-child(odd) td {
+    background: transparent !important;
+}
+
+.video-learning-container .document-content tbody tr:nth-child(even) td,
+.video-learning-container .document-column tbody tr:nth-child(even) td {
+    background: var(--background-secondary) !important;
+}
+
+/* 表格 caption：可选表注 */
+.video-learning-container .document-content caption,
+.video-learning-container .document-column caption {
+    display: table-caption !important;
+    max-width: none !important;
+    caption-side: bottom !important;
+    padding: 8px 0 0 !important;
+    font-family: var(--mag-serif) !important;
+    font-style: italic !important;
+    font-size: 13px !important;
+    color: var(--text-muted) !important;
+    text-align: left !important;
+}
+
+/* colgroup / col：列分组模型 */
+.video-learning-container .document-content colgroup,
+.video-learning-container .document-column colgroup,
+.video-learning-container .document-content col,
+.video-learning-container .document-column col {
+    display: table-column-group !important;
+    max-width: none !important;
+    width: auto !important;
+}
+
+.video-learning-container .document-content col,
+.video-learning-container .document-column col {
+    display: table-column !important;
+}
+
+/* 保险：编辑模式（CodeMirror/CM6 实时预览）内表格同样修复
+   CM6 通过 .table / .table-row / .table-cell 等类名模拟表格，
+   同样需要覆盖全局 max-width 的破坏性影响。*/
+.video-learning-container .document-column.edit-mode .cm-content table,
+.video-learning-container .document-column.edit-mode .cm-content [class*="table"] {
+    max-width: none !important;
+    width: auto !important;
+}
+
+.video-learning-container .document-column.edit-mode .cm-content tr,
+.video-learning-container .document-column.edit-mode .cm-content [class*="table-row"] {
+    display: table-row !important;
+    max-width: none !important;
+    width: auto !important;
+}
+
+.video-learning-container .document-column.edit-mode .cm-content th,
+.video-learning-container .document-column.edit-mode .cm-content td,
+.video-learning-container .document-column.edit-mode .cm-content [class*="table-cell"] {
+    display: table-cell !important;
+    max-width: none !important;
+    width: auto !important;
+}

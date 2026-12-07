@@ -1,0 +1,12 @@
+{
+  "id": "bl-column-browsing",
+  "name": "BL-Column browsing",
+  "version": "1.0.0",
+  "minAppVersion": "0.15.0",
+  "description": "两栏式视频学习插件，从文档中提取视频到左栏播放，右栏显示文档内容（不含视频）",
+  "author": "马可菠萝",
+  "authorUrl": "",
+  "isDesktopOnly": false,
+  "fundingUrl": "",
+  "helpUrl": ""
+}
